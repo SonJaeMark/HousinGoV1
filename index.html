@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HousinGo - Your next home is just a click away</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #87CEEB;
+      --color-text: #8B4513;
+      --color-background: #F5F5DC;
+      --color-white: #FFFFFF;
+      --color-light-blue: #B0E0E6;
+      --color-dark-brown: #654321;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--color-text);
+      background-color: var(--color-background);
+    }
+
+    .header {
+      background-color: var(--color-white);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-text {
+      font-size: 1.75rem;
+      font-weight: bold;
+      color: var(--color-primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-light-blue) 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      color: var(--color-white);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .hero-tagline {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .search-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .sleek-search-bar {
+      background-color: var(--color-white);
+      border-radius: 50px;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      margin-bottom: 1.5rem;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .sleek-search-bar:hover {
+      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+      border-color: var(--color-primary);
+    }
+
+    .search-input-group {
+      flex: 2;
+      padding: 0 1rem;
+    }
+
+    .sleek-search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: var(--color-text);
+      background: transparent;
+      padding: 0.5rem 0;
+    }
+
+    .sleek-search-input::placeholder {
+      color: #999;
+      font-weight: 400;
+    }
+
+    .search-divider {
+      width: 1px;
+      height: 30px;
+      background-color: #e0e0e0;
+      margin: 0 0.5rem;
+    }
+
+    .search-select-group {
+      flex: 1;
+      padding: 0 0.5rem;
+    }
+
+    .sleek-search-select {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: var(--color-text);
+      background: transparent;
+      padding: 0.5rem 0;
+      cursor: pointer;
+    }
+
+    .sleek-search-select option {
+      color: var(--color-text);
+      background-color: var(--color-white);
+    }
+
+    .search-price-group {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .sleek-price-input {
+      width: 60px;
+      border: none;
+      outline: none;
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: transparent;
+      padding: 0.5rem 0;
+      text-align: center;
+    }
+
+    .sleek-price-input::placeholder {
+      color: #999;
+      font-size: 0.85rem;
+    }
+
+    .price-separator {
+      color: #999;
+      font-weight: bold;
+    }
+
+    .sleek-search-button {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-dark-brown));
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(135, 206, 235, 0.3);
+    }
+
+    .sleek-search-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(135, 206, 235, 0.4);
+    }
+
+    .search-icon {
+      font-size: 1.2rem;
+      color: var(--color-white);
+    }
+
+    .advanced-filters {
+      background-color: var(--color-white);
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .cta-button {
+      padding: 1rem 2rem;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      min-width: 160px;
+    }
+
+    .cta-button.primary {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      box-shadow: 0 4px 12px rgba(135, 206, 235, 0.3);
+    }
+
+    .cta-button.primary:hover {
+      background-color: var(--color-dark-brown);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(135, 206, 235, 0.4);
+    }
+
+    .cta-button.secondary {
+      background-color: transparent;
+      color: var(--color-text);
+      border: 2px solid var(--color-primary);
+    }
+
+    .cta-button.secondary:hover {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--color-dark-brown);
+    }
+
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-button {
+      background-color: var(--color-white);
+      color: var(--color-text);
+      border: 2px solid var(--color-primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .filter-button:hover,
+    .filter-button.active {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .property-card {
+      background-color: var(--color-white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .property-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background-color: var(--color-light-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .property-info {
+      padding: 1.5rem;
+    }
+
+    .property-type {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      padding: 0.25rem 0.75rem;
+      border-radius: 15px;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .property-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: var(--color-dark-brown);
+    }
+
+    .property-location {
+      color: var(--color-text);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .property-price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+
+    .property-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .amenity-tag {
+      background-color: var(--color-background);
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.875rem;
+    }
+
+    .view-details-btn {
+      width: 100%;
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      border: none;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .view-details-btn:hover {
+      background-color: var(--color-dark-brown);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      font-size: 1.25rem;
+      color: var(--color-text);
+    }
+
+    .error-message {
+      background-color: #ffebee;
+      color: #c62828;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 2000;
+      overflow-y: auto;
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-content {
+      background-color: var(--color-white);
+      border-radius: 12px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90%;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: var(--color-white);
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    .modal-images {
+      width: 100%;
+      height: 400px;
+      background-color: var(--color-light-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .modal-header {
+      margin-bottom: 2rem;
+    }
+
+    .modal-title {
+      font-size: 2rem;
+      color: var(--color-dark-brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-location {
+      font-size: 1.125rem;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+    }
+
+    .modal-price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--color-primary);
+    }
+
+    .modal-section {
+      margin-bottom: 2rem;
+    }
+
+    .modal-section-title {
+      font-size: 1.5rem;
+      color: var(--color-dark-brown);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--color-primary);
+      padding-bottom: 0.5rem;
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .amenity-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background-color: var(--color-background);
+      border-radius: 8px;
+    }
+
+    .contact-info {
+      background-color: var(--color-background);
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+
+    .contact-item {
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-button {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    .contact-button:hover {
+      background-color: var(--color-dark-brown);
+    }
+
+    .footer {
+      background-color: var(--color-dark-brown);
+      color: var(--color-white);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-text {
+      margin-bottom: 0.5rem;
+    }
+
+    .page-content {
+      display: none;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      min-height: 60%;
+    }
+
+    .page-content.active {
+      display: block;
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      color: var(--color-dark-brown);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: var(--color-white);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid var(--color-light-blue);
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--color-text);
+      background-color: var(--color-white);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--color-primary);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-checkbox input {
+      margin: 0;
+    }
+
+    .form-button {
+      width: 100%;
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-bottom: 1rem;
+    }
+
+    .form-button:hover {
+      background-color: var(--color-dark-brown);
+    }
+
+    .social-login {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-button {
+      flex: 1;
+      padding: 0.75rem;
+      border: 2px solid var(--color-primary);
+      background-color: var(--color-white);
+      color: var(--color-text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .social-button:hover {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+    }
+
+    .about-content {
+      background-color: var(--color-white);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      line-height: 1.8;
+    }
+
+    .about-section {
+      margin-bottom: 2rem;
+    }
+
+    .about-section h3 {
+      color: var(--color-primary);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item {
+      background-color: var(--color-white);
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .faq-question {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      padding: 1rem;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .faq-question:hover {
+      background-color: var(--color-dark-brown);
+    }
+
+    .faq-answer {
+      padding: 1.5rem;
+      display: none;
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    .faq-answer.active {
+      display: block;
+    }
+
+    .faq-steps {
+      margin: 1rem 0;
+      padding-left: 1rem;
+    }
+
+    .faq-steps li {
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-tagline {
+        font-size: 1.125rem;
+      }
+
+      .sleek-search-bar {
+        flex-direction: column;
+        padding: 1rem;
+        border-radius: 15px;
+        gap: 1rem;
+      }
+
+      .search-input-group,
+      .search-select-group,
+      .search-price-group {
+        flex: none;
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid var(--color-light-blue);
+        border-radius: 8px;
+      }
+
+      .search-divider {
+        display: none;
+      }
+
+      .sleek-search-button {
+        width: 100%;
+        border-radius: 8px;
+        height: 45px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cta-button {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .properties-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-images {
+        height: 250px;
+      }
+
+      .form-container {
+        margin: 0 1rem;
+      }
+
+      .social-login {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header class="header">
+   <div class="header-container">
+    <div class="logo"><span class="logo-text" id="site-name">HousinGo</span>
+    </div>
+    <nav>
+     <ul class="nav-menu">
+      <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+      <li><a href="#" class="nav-link" data-page="login">Log In</a></li>
+      <li><a href="#" class="nav-link" data-page="register">Register</a></li>
+      <li><a href="#" class="nav-link" data-page="contact">Contact Us</a></li>
+      <li><a href="#" class="nav-link" data-page="help">Help</a></li>
+     </ul>
+    </nav>
+   </div>
+  </header><!-- Home Page -->
+  <div id="home-page" class="page-content active">
+   <section class="hero">
+    <div class="hero-content">
+     <h1 class="hero-title" id="hero-title">HousinGo</h1>
+     <p class="hero-tagline" id="tagline">Your next home is just a click away.</p>
+     <div class="search-container">
+      <div class="sleek-search-bar">
+       <div class="search-input-group"><input type="text" class="sleek-search-input" id="location-filter" placeholder="Property name, city, barangay, or address...">
+       </div>
+       <div class="search-divider"></div>
+       <div class="search-select-group"><select class="sleek-search-select" id="type-filter"> <option value="">Property Type</option> <option value="Bed Spacer">Bed Spacer</option> <option value="Room">Room</option> <option value="Apartment">Apartment</option> <option value="Single Family">Single Family</option> </select>
+       </div>
+       <div class="search-divider"></div>
+       <div class="search-price-group"><input type="number" class="sleek-price-input" id="min-price" placeholder="Min ₱"> <span class="price-separator">-</span> <input type="number" class="sleek-price-input" id="max-price" placeholder="Max ₱">
+       </div><button class="sleek-search-button" id="search-button"> <span class="search-icon">🔍</span> </button>
+      </div>
+      <div class="cta-buttons"><button class="cta-button primary" id="browse-properties">Browse Properties</button> <button class="cta-button secondary" id="create-account">Create Account</button>
+      </div>
+     </div>
+    </div>
+   </section>
+   <main class="main-content">
+    <h2 class="section-title">Available Properties</h2>
+    <div class="filters" id="filters"><button class="filter-button active" data-filter="all">All Properties</button> <button class="filter-button" data-filter="Bed Spacer">Bed Spacer</button> <button class="filter-button" data-filter="Room">Room</button> <button class="filter-button" data-filter="Apartment">Apartment</button> <button class="filter-button" data-filter="Single Family">Single Family</button>
+    </div>
+    <div id="error-container"></div>
+    <div id="loading" class="loading">
+     Loading properties...
+    </div>
+    <div class="properties-grid" id="properties-grid"></div>
+   </main>
+  </div><!-- About Us Page -->
+  <div id="about-page" class="page-content">
+   <h1 class="page-title">About HousinGo</h1>
+   <div class="about-content">
+    <div class="about-section">
+     <h3>🏠 Our Mission</h3>
+     <p>HousinGo is created to provide an accessible, digital platform for house seekers and landlords in Brgy. East Rembo, Taguig City. Our goal is to make property searching efficient, transparent, and community-focused.</p>
+    </div>
+    <div class="about-section">
+     <h3>🎯 What We Do</h3>
+     <p>We connect tenants with quality rental properties while providing landlords with a reliable platform to showcase their available spaces. Our comprehensive system includes detailed property listings, amenity tracking, and direct communication tools.</p>
+    </div>
+    <div class="about-section">
+     <h3>🌟 Why Choose HousinGo?</h3>
+     <ul>
+      <li><strong>Local Focus:</strong> Specialized in Brgy. East Rembo, Taguig City properties</li>
+      <li><strong>Verified Listings:</strong> All properties are reviewed before publication</li>
+      <li><strong>Easy Communication:</strong> Direct messaging between tenants and landlords</li>
+      <li><strong>Detailed Information:</strong> Comprehensive property details and amenities</li>
+      <li><strong>Mobile Friendly:</strong> Access from any device, anywhere</li>
+     </ul>
+    </div>
+    <div class="about-section">
+     <h3>🤝 Our Community</h3>
+     <p>We believe in building stronger communities through better housing connections. By focusing on local properties and fostering transparent communication, we help create lasting relationships between tenants and landlords.</p>
+    </div>
+   </div>
+  </div><!-- Login Page -->
+  <div id="login-page" class="page-content">
+   <h1 class="page-title">Log In to HousinGo</h1>
+   <div class="form-container">
+    <form id="login-form">
+     <div class="form-group"><label for="login-email" class="form-label">Email Address</label> <input type="email" id="login-email" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="login-password" class="form-label">Password</label> <input type="password" id="login-password" class="form-input" required>
+     </div>
+     <div class="form-checkbox"><input type="checkbox" id="remember-me"> <label for="remember-me">Remember Me</label>
+     </div><button type="submit" class="form-button">Log In</button>
+     <div style="text-align: center; margin: 1rem 0; color: var(--color-text);">
+      Or continue with:
+     </div>
+     <div class="social-login"><button type="button" class="social-button">📘 Facebook</button> <button type="button" class="social-button">🔍 Google</button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Register Page -->
+  <div id="register-page" class="page-content">
+   <h1 class="page-title">Create Your Account</h1>
+   <div class="form-container">
+    <form id="register-form">
+     <div class="form-group"><label for="first-name" class="form-label">First Name</label> <input type="text" id="first-name" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="last-name" class="form-label">Last Name</label> <input type="text" id="last-name" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="register-email" class="form-label">Email Address</label> <input type="email" id="register-email" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="mobile-number" class="form-label">Mobile Number</label> <input type="tel" id="mobile-number" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="user-role" class="form-label">Register as</label> <select id="user-role" class="form-select" required> <option value="">Select Role</option> <option value="Tenant">Tenant</option> <option value="Landlord">Landlord</option> </select>
+     </div>
+     <div class="form-group"><label for="register-password" class="form-label">Password</label> <input type="password" id="register-password" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="confirm-password" class="form-label">Confirm Password</label> <input type="password" id="confirm-password" class="form-input" required>
+     </div><button type="submit" class="form-button">Create Account</button>
+    </form>
+   </div>
+  </div><!-- Contact Us Page -->
+  <div id="contact-page" class="page-content">
+   <h1 class="page-title">Contact Us</h1>
+   <div class="form-container">
+    <form id="contact-form">
+     <div class="form-group"><label for="contact-name" class="form-label">Name</label> <input type="text" id="contact-name" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="contact-mobile" class="form-label">Mobile Number</label> <input type="tel" id="contact-mobile" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="contact-email" class="form-label">Email Address</label> <input type="email" id="contact-email" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="contact-subject" class="form-label">Subject</label> <input type="text" id="contact-subject" class="form-input" required>
+     </div>
+     <div class="form-group"><label for="contact-message" class="form-label">Message</label> <textarea id="contact-message" class="form-textarea" required></textarea>
+     </div><button type="submit" class="form-button">Send Message</button>
+    </form>
+   </div>
+  </div><!-- Help Page -->
+  <div id="help-page" class="page-content">
+   <h1 class="page-title">HousinGo Help Center</h1>
+   <div class="about-content">
+    <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">Welcome to HousinGo Help Center! Here, you'll find answers to common questions and guides on how to use our website easily.</p>
+    <h2 style="color: var(--color-primary); margin-bottom: 1.5rem;">Frequently Asked Questions (FAQ)</h2>
+    <div class="faq-item"><button class="faq-question">1. How to Register and Log In</button>
+     <div class="faq-answer">
+      <p>To start using HousinGo, you need to create an account first.</p>
+      <h4>Steps to Register:</h4>
+      <ol class="faq-steps">
+       <li>Click on the "Register" button on the top menu.</li>
+       <li>Fill out the required fields: First Name, Last Name, Email Address, Mobile Number, and Password.</li>
+       <li>Click "Submit" or "Create Account."</li>
+       <li>You will receive a confirmation email — open it and verify your account.</li>
+      </ol>
+      <h4>To Log In:</h4>
+      <ol class="faq-steps">
+       <li>Click "Log In" on the menu.</li>
+       <li>Enter your registered email and password.</li>
+       <li>You can also choose "Continue with Facebook" or "Continue with Google" for faster access.</li>
+      </ol>
+      <p><strong>Tip:</strong> Always keep your password private and never share it with anyone.</p>
+     </div>
+    </div>
+    <div class="faq-item"><button class="faq-question">2. How to Post a Property</button>
+     <div class="faq-answer">
+      <p>If you are a landlord or property owner, you can easily post your available space.</p>
+      <h4>Steps to Post:</h4>
+      <ol class="faq-steps">
+       <li>Log in to your Landlord Account.</li>
+       <li>Click "Post Property" on your dashboard.</li>
+       <li>Fill in all details such as: 
+        <ul>
+         <li>Property Type (Bed Spacer, Room, Apartment, Single Family, etc.)</li>
+         <li>Location and Address</li>
+         <li>Monthly Rent Price</li>
+         <li>Photos of the property</li>
+         <li>Description (amenities, rules, nearby places, etc.)</li>
+        </ul></li>
+       <li>Click "Submit" to post your property.</li>
+       <li>Wait for admin approval before it becomes visible to tenants.</li>
+      </ol>
+      <p><strong>Tip:</strong> Upload clear and real photos to attract more tenants.</p>
+     </div>
+    </div>
+    <div class="faq-item"><button class="faq-question">3. How to Contact a Landlord</button>
+     <div class="faq-answer">
+      <p>If you're a tenant interested in a property:</p>
+      <ol class="faq-steps">
+       <li>Go to the property page you like.</li>
+       <li>Click the "Contact Landlord" button.</li>
+       <li>You can send a message through the system or see the contact details (if available).</li>
+       <li>Wait for the landlord to respond via your registered email or in your account inbox.</li>
+      </ol>
+      <p><strong>Tip:</strong> Be polite and include important details like your move-in date or budget.</p>
+     </div>
+    </div>
+    <div class="faq-item"><button class="faq-question">4. How to Report a Problem</button>
+     <div class="faq-answer">
+      <p>If you encounter an issue — such as a fake listing, duplicate property, or technical error:</p>
+      <h4>Steps:</h4>
+      <ol class="faq-steps">
+       <li>Click "Contact Us" on the main menu.</li>
+       <li>Fill out the form: 
+        <ul>
+         <li>Name</li>
+         <li>Email</li>
+         <li>Subject (e.g., "Fake Listing Report")</li>
+         <li>Message (describe the issue clearly)</li>
+        </ul></li>
+       <li>Click "Send."</li>
+       <li>The admin team will review your report and contact you if needed.</li>
+      </ol>
+      <p>You can also email us directly at: <strong>support@housingo.ph</strong></p>
+     </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem; padding: 1.5rem; background-color: var(--color-background); border-radius: 8px;">
+     <h3>💬 Still Need Help?</h3>
+     <p>If your question isn't listed here, feel free to reach out using our Contact Us page. Our team is always ready to assist you. 💙</p>
+    </div>
+   </div>
+  </div>
+  <div class="modal" id="property-modal">
+   <div class="modal-content"><button class="modal-close" id="modal-close">×</button>
+    <div class="modal-images" id="modal-images">
+     🏠
+    </div>
+    <div class="modal-body">
+     <div class="modal-header"><span class="property-type" id="modal-type"></span>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-location" id="modal-location"></p>
+      <div class="modal-price" id="modal-price"></div>
+     </div>
+     <div class="modal-section">
+      <h3 class="modal-section-title">Description</h3>
+      <p id="modal-description"></p>
+     </div>
+     <div class="modal-section">
+      <h3 class="modal-section-title">Amenities</h3>
+      <div class="amenities-grid" id="modal-amenities"></div>
+     </div>
+     <div class="modal-section">
+      <h3 class="modal-section-title">House Rules</h3>
+      <p id="modal-rules"></p>
+     </div>
+     <div class="modal-section">
+      <h3 class="modal-section-title">Nearby Places</h3>
+      <p id="modal-nearby"></p>
+     </div>
+     <div class="modal-section">
+      <h3 class="modal-section-title">Contact Information</h3>
+      <div class="contact-info">
+       <div class="contact-item">
+        <strong>Contact Person:</strong> <span id="modal-contact-name"></span>
+       </div>
+       <div class="contact-item">
+        <strong>Phone:</strong> <span id="modal-contact-number"></span>
+       </div>
+       <div class="contact-item">
+        <strong>Move-in Date:</strong> <span id="modal-move-in"></span>
+       </div>
+       <div class="contact-item">
+        <strong>Minimum Stay:</strong> <span id="modal-min-stay"></span>
+       </div><button class="contact-button">Contact Landlord</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <footer class="footer">
+   <div class="footer-content">
+    <p class="footer-text" id="footer-text">© 2025 HousinGo | All Rights Reserved</p>
+    <p>Contact Email: <span id="contact-email">support@housingo.ph</span></p>
+   </div>
+  </footer>
+  <script>
+    const SUPABASE_URL = 'https://myeqpxnpyurmxqtovdec.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15ZXFweG5weXVybXhxdG92ZGVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI1MzA0MzgsImV4cCI6MjA3ODEwNjQzOH0.X5aSsAzjvHvaaiOjM9f_M7gajFOpobn3IX623WFUzBA';
+
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const amenityIcons = {
+      'Wi-Fi': '📶',
+      'Aircon': '❄️',
+      'Water Included': '💧',
+      'Electric Included': '⚡',
+      'Kitchen Access': '🍳',
+      'Parking': '🚗',
+      'Private Bathroom': '🚿',
+      'Pet Friendly': '🐾'
+    };
+
+    let allProperties = [];
+    let currentFilter = 'all';
+
+    const defaultConfig = {
+      site_name: 'HousinGo',
+      tagline: 'Your next home is just a click away.',
+      footer_text: '© 2025 HousinGo | All Rights Reserved',
+      contact_email: 'support@housingo.ph'
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('site-name').textContent = config.site_name || defaultConfig.site_name;
+      document.getElementById('hero-title').textContent = config.site_name || defaultConfig.site_name;
+      document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+      document.getElementById('contact-email').textContent = config.contact_email || defaultConfig.contact_email;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['site_name', config.site_name || defaultConfig.site_name],
+        ['tagline', config.tagline || defaultConfig.tagline],
+        ['footer_text', config.footer_text || defaultConfig.footer_text],
+        ['contact_email', config.contact_email || defaultConfig.contact_email]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    async function fetchProperties() {
+      try {
+        const { data: properties, error: propError } = await supabase
+          .from('properties')
+          .select('*')
+          .eq('status', 'Pending');
+
+        if (propError) throw propError;
+
+        const propertiesWithDetails = await Promise.all(
+          properties.map(async (property) => {
+            const { data: amenities } = await supabase
+              .from('amenities')
+              .select('*')
+              .eq('property_id', property.property_id)
+              .eq('is_included', true);
+
+            const { data: images } = await supabase
+              .from('property_images')
+              .select('*')
+              .eq('property_id', property.property_id)
+              .limit(1);
+
+            return {
+              ...property,
+              amenities: amenities || [],
+              images: images || []
+            };
+          })
+        );
+
+        allProperties = propertiesWithDetails;
+        displayProperties(allProperties);
+        document.getElementById('loading').style.display = 'none';
+      } catch (error) {
+        console.error('Error fetching properties:', error);
+        document.getElementById('loading').style.display = 'none';
+        showError('Unable to load properties. Please check your connection and try again.');
+      }
+    }
+
+    function showError(message) {
+      const errorContainer = document.getElementById('error-container');
+      errorContainer.innerHTML = `<div class="error-message">${message}</div>`;
+    }
+
+    function displayProperties(properties) {
+      const grid = document.getElementById('properties-grid');
+      
+      if (properties.length === 0) {
+        grid.innerHTML = '<p class="loading">No properties found matching your criteria.</p>';
+        return;
+      }
+
+      grid.innerHTML = properties.map(property => {
+        const amenitiesDisplay = property.amenities.slice(0, 3).map(a => {
+          const icon = amenityIcons[a.amenity_name] || '✓';
+          return `<span class="amenity-tag">${icon} ${a.amenity_name}</span>`;
+        }).join('');
+
+        const moreAmenities = property.amenities.length > 3 ? 
+          `<span class="amenity-tag">+${property.amenities.length - 3} more</span>` : '';
+
+        return `
+          <div class="property-card" data-property-id="${property.property_id}">
+            <div class="property-image">🏠</div>
+            <div class="property-info">
+              <span class="property-type">${property.type || 'Property'}</span>
+              <h3 class="property-title">${property.type || 'Property'} in ${property.city || 'City'}</h3>
+              <p class="property-location">📍 ${property.address || ''}, ${property.barangay || ''}, ${property.city || ''}</p>
+              <div class="property-price">₱${parseFloat(property.monthly_rent || 0).toLocaleString()}/month</div>
+              <div class="property-amenities">
+                ${amenitiesDisplay}
+                ${moreAmenities}
+              </div>
+              <button class="view-details-btn">View Details</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.property-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          const propertyId = card.dataset.propertyId;
+          const property = allProperties.find(p => p.property_id === propertyId);
+          if (property) {
+            showPropertyModal(property);
+          }
+        });
+      });
+    }
+
+    function showPropertyModal(property) {
+      const modal = document.getElementById('property-modal');
+      
+      document.getElementById('modal-type').textContent = property.type || 'Property';
+      document.getElementById('modal-title').textContent = `${property.type || 'Property'} in ${property.city || 'City'}`;
+      document.getElementById('modal-location').textContent = `📍 ${property.address || ''}, ${property.barangay || ''}, ${property.city || ''}`;
+      document.getElementById('modal-price').textContent = `₱${parseFloat(property.monthly_rent || 0).toLocaleString()}/month`;
+      document.getElementById('modal-description').textContent = property.description || 'No description available.';
+      document.getElementById('modal-rules').textContent = property.rules || 'No specific rules listed.';
+      document.getElementById('modal-nearby').textContent = property.nearby_landmarks || 'No nearby places listed.';
+      document.getElementById('modal-contact-name').textContent = property.contact_name || 'N/A';
+      document.getElementById('modal-contact-number').textContent = property.contact_number || 'N/A';
+      document.getElementById('modal-move-in').textContent = property.move_in_date || 'Flexible';
+      document.getElementById('modal-min-stay').textContent = property.min_stay || 'N/A';
+
+      const amenitiesGrid = document.getElementById('modal-amenities');
+      amenitiesGrid.innerHTML = property.amenities.map(a => {
+        const icon = amenityIcons[a.amenity_name] || '✓';
+        return `<div class="amenity-item">${icon} ${a.amenity_name}</div>`;
+      }).join('');
+
+      modal.classList.add('active');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('property-modal').classList.remove('active');
+    });
+
+    document.getElementById('property-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'property-modal') {
+        document.getElementById('property-modal').classList.remove('active');
+      }
+    });
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      if (e.target.classList.contains('filter-button')) {
+        document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        
+        const filter = e.target.dataset.filter;
+        currentFilter = filter;
+        
+        if (filter === 'all') {
+          displayProperties(allProperties);
+        } else {
+          const filtered = allProperties.filter(p => p.type === filter);
+          displayProperties(filtered);
+        }
+      }
+    });
+
+    function performAdvancedSearch() {
+      const location = document.getElementById('location-filter').value.toLowerCase();
+      const type = document.getElementById('type-filter').value;
+      const minPrice = parseFloat(document.getElementById('min-price').value) || 0;
+      const maxPrice = parseFloat(document.getElementById('max-price').value) || Infinity;
+
+      const filtered = allProperties.filter(property => {
+        const matchesLocation = !location || 
+          (property.address || '').toLowerCase().includes(location) ||
+          (property.city || '').toLowerCase().includes(location) ||
+          (property.barangay || '').toLowerCase().includes(location);
+        
+        const matchesType = !type || property.type === type;
+        
+        const price = parseFloat(property.monthly_rent) || 0;
+        const matchesPrice = price >= minPrice && price <= maxPrice;
+        
+        return matchesLocation && matchesType && matchesPrice;
+      });
+
+      displayProperties(filtered);
+    }
+
+    document.getElementById('search-button').addEventListener('click', performAdvancedSearch);
+
+    // CTA Button functionality
+    document.getElementById('browse-properties').addEventListener('click', () => {
+      document.querySelector('.main-content').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('create-account').addEventListener('click', () => {
+      showPage('register');
+    });
+
+    // Navigation functionality
+    function showPage(pageId) {
+      document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId + '-page').classList.add('active');
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = e.target.dataset.page;
+        showPage(page);
+      });
+    });
+
+    // FAQ functionality
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('faq-question')) {
+        const answer = e.target.nextElementSibling;
+        const isActive = answer.classList.contains('active');
+        
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+        
+        if (!isActive) {
+          answer.classList.add('active');
+        }
+      }
+    });
+
+    // Form submissions
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+        
+        if (error) throw error;
+        
+        alert('Login successful! Welcome back to HousinGo.');
+        showPage('home');
+      } catch (error) {
+        alert('Login failed: ' + error.message);
+      }
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const firstName = document.getElementById('first-name').value;
+      const lastName = document.getElementById('last-name').value;
+      const email = document.getElementById('register-email').value;
+      const mobile = document.getElementById('mobile-number').value;
+      const role = document.getElementById('user-role').value;
+      const password = document.getElementById('register-password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      
+      if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+      
+      try {
+        const { data: authData, error: authError } = await supabase.auth.signUp({
+          email: email,
+          password: password
+        });
+        
+        if (authError) throw authError;
+        
+        if (authData.user) {
+          const { error: profileError } = await supabase
+            .from('users')
+            .insert([{
+              user_id: authData.user.id,
+              first_name: firstName,
+              last_name: lastName,
+              email: email,
+              mobile: mobile,
+              role: role,
+              password: password
+            }]);
+          
+          if (profileError) throw profileError;
+        }
+        
+        alert('Registration successful! Please check your email to verify your account.');
+        showPage('login');
+      } catch (error) {
+        alert('Registration failed: ' + error.message);
+      }
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value;
+      const mobile = document.getElementById('contact-mobile').value;
+      const email = document.getElementById('contact-email').value;
+      const subject = document.getElementById('contact-subject').value;
+      const message = document.getElementById('contact-message').value;
+      
+      try {
+        const { error } = await supabase
+          .from('reports')
+          .insert([{
+            subject: subject,
+            message: `Name: ${name}\nMobile: ${mobile}\nEmail: ${email}\n\nMessage: ${message}`
+          }]);
+        
+        if (error) throw error;
+        
+        alert('Message sent successfully! We will get back to you soon.');
+        document.getElementById('contact-form').reset();
+      } catch (error) {
+        alert('Failed to send message: ' + error.message);
+      }
+    });
+
+    fetchProperties();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99b397e9803fba08',t:'MTc2MjU4OTQyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

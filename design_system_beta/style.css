@@ -1,0 +1,237 @@
+/* ============================================================
+   HousinGo Design System
+   Theme: Light Blue | Brown | Beige
+   ============================================================ */
+
+:root {
+  /* ---------- 🎨 Colors ---------- */
+  --color-primary: #4DB7E0;
+  --color-primary-dark: #0A4C8A;
+  --color-text: #5C4033;
+  --color-bg: #F5EAD6;
+  --color-white: #FFFFFF;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+
+  /* ---------- 🖋 Typography ---------- */
+  --font-heading: "Poppins", sans-serif;
+  --font-subheading: "Raleway", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+
+  /* ---------- 📏 Spacing ---------- */
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 20px;
+  --space-lg: 32px;
+  --space-xl: 52px;
+
+  /* ---------- 🧱 Border & Shadow ---------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow-soft: 0 2px 8px var(--color-shadow);
+  --shadow-medium: 0 4px 12px var(--color-shadow);
+
+  /* ---------- ⚙️ Animation ---------- */
+  --transition-fast: 0.2s ease-in-out;
+  --transition-medium: 0.3s ease;
+}
+
+/* ============================================================
+   Base Styles
+   ============================================================ */
+body {
+  background-color: var(--color-bg);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));
+  color: white;
+  text-align: center;
+  padding: var(--space-md);
+}
+
+header img {
+  width: 80px;
+  vertical-align: middle;
+}
+
+header h1 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  margin: 0.5em 0 0 0;
+}
+
+main {
+  padding: var(--space-lg);
+}
+
+section {
+  margin-bottom: var(--space-xl);
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+}
+
+p {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Layout Utilities
+   ============================================================ */
+.flex {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.text-center { text-align: center; }
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-dark);
+  color: white;
+}
+
+.btn-tertiary {
+  background-color: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+/* ============================================================
+   Card
+   ============================================================ */
+.card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ============================================================
+   🏡 Property Card (Vertical Split)
+   ============================================================ */
+.property-card-vertical {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  max-width: 600px;
+  margin: 0 auto;
+  transition: var(--transition-medium);
+}
+
+.property-card-vertical:hover {
+  box-shadow: var(--shadow-medium);
+}
+
+.property-card-vertical .property-image {
+  position: relative;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.5s ease-in-out;
+}
+
+.property-card-vertical .rent-btn {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.property-card-vertical .rent-btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.property-card-vertical .property-details {
+  padding: var(--space-lg);
+  background-color: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.property-card-vertical .property-details h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+
+.property-card-vertical .property-type {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.property-card-vertical .property-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.property-card-vertical .check-btn {
+  align-self: flex-end;
+  margin-top: var(--space-sm);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 768px) {
+  main {
+    padding: var(--space-md);
+  }
+  .property-card-vertical {
+    max-width: 90%;
+  }
+  .property-card-vertical .property-image {
+    height: 200px;
+  }
+  .property-card-vertical .property-details {
+    padding: var(--space-md);
+  }
+  .check-btn {
+    width: 100%;
+  }
+}
