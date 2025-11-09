@@ -6,823 +6,7 @@
   <title>HousinGo - Your next home is just a click away</title>
   <script src="/_sdk/element_sdk.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    body {
-      box-sizing: border-box;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --color-primary: #87CEEB;
-      --color-text: #8B4513;
-      --color-background: #F5F5DC;
-      --color-white: #FFFFFF;
-      --color-light-blue: #B0E0E6;
-      --color-dark-brown: #654321;
-    }
-
-    html, body {
-      height: 100%;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: var(--color-text);
-      background-color: var(--color-background);
-    }
-
-    .header {
-      background-color: var(--color-white);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .header-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1.5rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo-text {
-      font-size: 1.75rem;
-      font-weight: bold;
-      color: var(--color-primary);
-    }
-
-    .nav-menu {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-link {
-      color: var(--color-text);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-
-    .nav-link:hover {
-      color: var(--color-primary);
-    }
-
-    .hero {
-      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-light-blue) 100%);
-      padding: 4rem 2rem;
-      text-align: center;
-      color: var(--color-white);
-    }
-
-    .hero-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .hero-title {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-    }
-
-    .hero-tagline {
-      font-size: 1.5rem;
-      margin-bottom: 2rem;
-      opacity: 0.95;
-    }
-
-    .search-container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .sleek-search-bar {
-      background-color: var(--color-white);
-      border-radius: 50px;
-      padding: 0.75rem;
-      display: flex;
-      align-items: center;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-      margin-bottom: 1.5rem;
-      border: 2px solid transparent;
-      transition: all 0.3s ease;
-    }
-
-    .sleek-search-bar:hover {
-      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
-      border-color: var(--color-primary);
-    }
-
-    .search-input-group {
-      flex: 2;
-      padding: 0 1rem;
-    }
-
-    .sleek-search-input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 1rem;
-      color: var(--color-text);
-      background: transparent;
-      padding: 0.5rem 0;
-    }
-
-    .sleek-search-input::placeholder {
-      color: #999;
-      font-weight: 400;
-    }
-
-    .search-divider {
-      width: 1px;
-      height: 30px;
-      background-color: #e0e0e0;
-      margin: 0 0.5rem;
-    }
-
-    .search-select-group {
-      flex: 1;
-      padding: 0 0.5rem;
-    }
-
-    .sleek-search-select {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 1rem;
-      color: var(--color-text);
-      background: transparent;
-      padding: 0.5rem 0;
-      cursor: pointer;
-    }
-
-    .sleek-search-select option {
-      color: var(--color-text);
-      background-color: var(--color-white);
-    }
-
-    .search-price-group {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0 0.5rem;
-    }
-
-    .sleek-price-input {
-      width: 60px;
-      border: none;
-      outline: none;
-      font-size: 0.9rem;
-      color: var(--color-text);
-      background: transparent;
-      padding: 0.5rem 0;
-      text-align: center;
-    }
-
-    .sleek-price-input::placeholder {
-      color: #999;
-      font-size: 0.85rem;
-    }
-
-    .price-separator {
-      color: #999;
-      font-weight: bold;
-    }
-
-    .sleek-search-button {
-      background: linear-gradient(135deg, var(--color-primary), var(--color-dark-brown));
-      border: none;
-      border-radius: 50%;
-      width: 50px;
-      height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 12px rgba(135, 206, 235, 0.3);
-    }
-
-    .sleek-search-button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 6px 20px rgba(135, 206, 235, 0.4);
-    }
-
-    .search-icon {
-      font-size: 1.2rem;
-      color: var(--color-white);
-    }
-
-    .advanced-filters {
-      background-color: var(--color-white);
-      border-radius: 15px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-
-
-    .cta-buttons {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-top: 1.5rem;
-    }
-
-    .cta-button {
-      padding: 1rem 2rem;
-      border-radius: 25px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      border: none;
-      min-width: 160px;
-    }
-
-    .cta-button.primary {
-      background-color: var(--color-primary);
-      color: var(--color-white);
-      box-shadow: 0 4px 12px rgba(135, 206, 235, 0.3);
-    }
-
-    .cta-button.primary:hover {
-      background-color: var(--color-dark-brown);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(135, 206, 235, 0.4);
-    }
-
-    .cta-button.secondary {
-      background-color: transparent;
-      color: var(--color-text);
-      border: 2px solid var(--color-primary);
-    }
-
-    .cta-button.secondary:hover {
-      background-color: var(--color-primary);
-      color: var(--color-white);
-      transform: translateY(-2px);
-    }
-
-    .main-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 3rem 2rem;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      margin-bottom: 2rem;
-      color: var(--color-dark-brown);
-    }
-
-    .filters {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-button {
-      background-color: var(--color-white);
-      color: var(--color-text);
-      border: 2px solid var(--color-primary);
-      padding: 0.75rem 1.5rem;
-      border-radius: 25px;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.3s;
-    }
-
-    .filter-button:hover,
-    .filter-button.active {
-      background-color: var(--color-primary);
-      color: var(--color-white);
-    }
-
-    .properties-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2rem;
-      margin-bottom: 3rem;
-    }
-
-    .property-card {
-      background-color: var(--color-white);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      transition: transform 0.3s, box-shadow 0.3s;
-      cursor: pointer;
-    }
-
-    .property-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    }
-
-    .property-image {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      background-color: var(--color-light-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-    }
-
-    .property-info {
-      padding: 1.5rem;
-    }
-
-    .property-type {
-      display: inline-block;
-      background-color: var(--color-primary);
-      color: var(--color-white);
-      padding: 0.25rem 0.75rem;
-      border-radius: 15px;
-      font-size: 0.875rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .property-title {
-      font-size: 1.25rem;
-      font-weight: bold;
-      margin-bottom: 0.5rem;
-      color: var(--color-dark-brown);
-    }
-
-    .property-location {
-      color: var(--color-text);
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-    }
-
-    .property-price {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: var(--color-primary);
-      margin-bottom: 1rem;
-    }
-
-    .property-amenities {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .amenity-tag {
-      background-color: var(--color-background);
-      padding: 0.25rem 0.75rem;
-      border-radius: 12px;
-      font-size: 0.875rem;
-    }
-
-    .view-details-btn {
-      width: 100%;
-      background-color: var(--color-primary);
-      color: var(--color-white);
-      border: none;
-      padding: 0.75rem;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-
-    .view-details-btn:hover {
-      background-color: var(--color-dark-brown);
-    }
-
-    .loading {
-      text-align: center;
-      padding: 3rem;
-      font-size: 1.25rem;
-      color: var(--color-text);
-    }
-
-    .error-message {
-      background-color: #ffebee;
-      color: #c62828;
-      padding: 1rem;
-      border-radius: 8px;
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0,0,0,0.7);
-      z-index: 2000;
-      overflow-y: auto;
-    }
-
-    .modal.active {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-
-    .modal-content {
-      background-color: var(--color-white);
-      border-radius: 12px;
-      max-width: 900px;
-      width: 100%;
-      max-height: 90%;
-      overflow-y: auto;
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background-color: var(--color-white);
-      border: none;
-      font-size: 2rem;
-      cursor: pointer;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-      z-index: 10;
-    }
-
-    .modal-images {
-      width: 100%;
-      height: 400px;
-      background-color: var(--color-light-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 6rem;
-    }
-
-    .modal-body {
-      padding: 2rem;
-    }
-
-    .modal-header {
-      margin-bottom: 2rem;
-    }
-
-    .modal-title {
-      font-size: 2rem;
-      color: var(--color-dark-brown);
-      margin-bottom: 0.5rem;
-    }
-
-    .modal-location {
-      font-size: 1.125rem;
-      color: var(--color-text);
-      margin-bottom: 1rem;
-    }
-
-    .modal-price {
-      font-size: 2rem;
-      font-weight: bold;
-      color: var(--color-primary);
-    }
-
-    .modal-section {
-      margin-bottom: 2rem;
-    }
-
-    .modal-section-title {
-      font-size: 1.5rem;
-      color: var(--color-dark-brown);
-      margin-bottom: 1rem;
-      border-bottom: 2px solid var(--color-primary);
-      padding-bottom: 0.5rem;
-    }
-
-    .amenities-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1rem;
-    }
-
-    .amenity-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem;
-      background-color: var(--color-background);
-      border-radius: 8px;
-    }
-
-    .contact-info {
-      background-color: var(--color-background);
-      padding: 1.5rem;
-      border-radius: 8px;
-    }
-
-    .contact-item {
-      margin-bottom: 0.75rem;
-    }
-
-    .contact-button {
-      background-color: var(--color-primary);
-      color: var(--color-white);
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 1rem;
-      transition: background-color 0.3s;
-    }
-
-    .contact-button:hover {
-      background-color: var(--color-dark-brown);
-    }
-
-    .footer {
-      background-color: var(--color-dark-brown);
-      color: var(--color-white);
-      padding: 2rem;
-      text-align: center;
-      margin-top: 4rem;
-    }
-
-    .footer-content {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .footer-text {
-      margin-bottom: 0.5rem;
-    }
-
-    .page-content {
-      display: none;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 3rem 2rem;
-      min-height: 60%;
-    }
-
-    .page-content.active {
-      display: block;
-    }
-
-    .page-title {
-      font-size: 2.5rem;
-      color: var(--color-dark-brown);
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .form-container {
-      max-width: 500px;
-      margin: 0 auto;
-      background-color: var(--color-white);
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .form-label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-      color: var(--color-text);
-    }
-
-    .form-input, .form-select, .form-textarea {
-      width: 100%;
-      padding: 0.75rem;
-      border: 2px solid var(--color-light-blue);
-      border-radius: 8px;
-      font-size: 1rem;
-      color: var(--color-text);
-      background-color: var(--color-white);
-      outline: none;
-      transition: border-color 0.3s;
-    }
-
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      border-color: var(--color-primary);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    .form-checkbox {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .form-checkbox input {
-      margin: 0;
-    }
-
-    .form-button {
-      width: 100%;
-      background-color: var(--color-primary);
-      color: var(--color-white);
-      border: none;
-      padding: 1rem;
-      border-radius: 8px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.3s;
-      margin-bottom: 1rem;
-    }
-
-    .form-button:hover {
-      background-color: var(--color-dark-brown);
-    }
-
-    .social-login {
-      display: flex;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .social-button {
-      flex: 1;
-      padding: 0.75rem;
-      border: 2px solid var(--color-primary);
-      background-color: var(--color-white);
-      color: var(--color-text);
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.3s;
-    }
-
-    .social-button:hover {
-      background-color: var(--color-primary);
-      color: var(--color-white);
-    }
-
-    .about-content {
-      background-color: var(--color-white);
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      line-height: 1.8;
-    }
-
-    .about-section {
-      margin-bottom: 2rem;
-    }
-
-    .about-section h3 {
-      color: var(--color-primary);
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .faq-item {
-      background-color: var(--color-white);
-      margin-bottom: 1rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-
-    .faq-question {
-      background-color: var(--color-primary);
-      color: var(--color-white);
-      padding: 1rem;
-      border: none;
-      width: 100%;
-      text-align: left;
-      font-size: 1.1rem;
-      font-weight: bold;
-      cursor: pointer;
-      border-radius: 8px;
-      transition: background-color 0.3s;
-    }
-
-    .faq-question:hover {
-      background-color: var(--color-dark-brown);
-    }
-
-    .faq-answer {
-      padding: 1.5rem;
-      display: none;
-      color: var(--color-text);
-      line-height: 1.6;
-    }
-
-    .faq-answer.active {
-      display: block;
-    }
-
-    .faq-steps {
-      margin: 1rem 0;
-      padding-left: 1rem;
-    }
-
-    .faq-steps li {
-      margin-bottom: 0.5rem;
-    }
-
-    @media (max-width: 768px) {
-      .nav-menu {
-        gap: 1rem;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .hero-title {
-        font-size: 2rem;
-      }
-
-      .hero-tagline {
-        font-size: 1.125rem;
-      }
-
-      .sleek-search-bar {
-        flex-direction: column;
-        padding: 1rem;
-        border-radius: 15px;
-        gap: 1rem;
-      }
-
-      .search-input-group,
-      .search-select-group,
-      .search-price-group {
-        flex: none;
-        width: 100%;
-        padding: 0.75rem;
-        border: 2px solid var(--color-light-blue);
-        border-radius: 8px;
-      }
-
-      .search-divider {
-        display: none;
-      }
-
-      .sleek-search-button {
-        width: 100%;
-        border-radius: 8px;
-        height: 45px;
-      }
-
-      .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .cta-button {
-        width: 100%;
-        max-width: 280px;
-      }
-
-      .properties-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .modal-images {
-        height: 250px;
-      }
-
-      .form-container {
-        margin: 0 1rem;
-      }
-
-      .social-login {
-        flex-direction: column;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/style.css">
   <style>@view-transition { navigation: auto; }</style>
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
   <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
@@ -833,7 +17,9 @@
     <div class="logo"><span class="logo-text" id="site-name">HousinGo</span>
     </div>
     <nav>
-     <ul class="nav-menu">
+     <div class="hamburger" id="hamburger"><span></span> <span></span> <span></span>
+     </div>
+     <ul class="nav-menu" id="nav-menu">
       <li><a href="#" class="nav-link" data-page="home">Home</a></li>
       <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
       <li><a href="#" class="nav-link" data-page="login">Log In</a></li>
@@ -854,7 +40,7 @@
        <div class="search-input-group"><input type="text" class="sleek-search-input" id="location-filter" placeholder="Property name, city, barangay, or address...">
        </div>
        <div class="search-divider"></div>
-       <div class="search-select-group"><select class="sleek-search-select" id="type-filter"> <option value="">Property Type</option> <option value="Bed Spacer">Bed Spacer</option> <option value="Room">Room</option> <option value="Apartment">Apartment</option> <option value="Single Family">Single Family</option> </select>
+       <div class="search-select-group"><select class="sleek-search-select" id="type-filter" aria-label="Select property type"> <option value="">Property Type</option> <option value="Bed Spacer">Bed Spacer</option> <option value="Room">Room</option> <option value="Apartment">Apartment</option> <option value="Single Family">Single Family</option> </select>
        </div>
        <div class="search-divider"></div>
        <div class="search-price-group"><input type="number" class="sleek-price-input" id="min-price" placeholder="Min ₱"> <span class="price-separator">-</span> <input type="number" class="sleek-price-input" id="max-price" placeholder="Max ₱">
@@ -1094,7 +280,8 @@
     <p>Contact Email: <span id="contact-email">support@housingo.ph</span></p>
    </div>
   </footer>
-  <script>
+  <script type="module" src="./js/main.js"></script>
+  /* <script>
     const SUPABASE_URL = 'https://myeqpxnpyurmxqtovdec.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15ZXFweG5weXVybXhxdG92ZGVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI1MzA0MzgsImV4cCI6MjA3ODEwNjQzOH0.X5aSsAzjvHvaaiOjM9f_M7gajFOpobn3IX623WFUzBA';
 
@@ -1158,10 +345,14 @@
 
     async function fetchProperties() {
       try {
+        // Fetch properties with Approved status and landlord info
         const { data: properties, error: propError } = await supabase
-          .from('properties')
-          .select('*')
-          .eq('status', 'Pending');
+          .from('property')
+          .select(`
+            *,
+            landlord:user!landlord_id(first_name, last_name, email, mobile)
+          `)
+          .eq('status', 'Approved');
 
         if (propError) throw propError;
 
@@ -1344,7 +535,33 @@
         e.preventDefault();
         const page = e.target.dataset.page;
         showPage(page);
+        
+        // Close mobile menu when link is clicked
+        const navMenu = document.getElementById('nav-menu');
+        const hamburger = document.getElementById('hamburger');
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
       });
+    });
+
+    // Hamburger menu functionality
+    document.getElementById('hamburger').addEventListener('click', () => {
+      const navMenu = document.getElementById('nav-menu');
+      const hamburger = document.getElementById('hamburger');
+      
+      navMenu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const navMenu = document.getElementById('nav-menu');
+      const hamburger = document.getElementById('hamburger');
+      
+      if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+      }
     });
 
     // FAQ functionality
@@ -1407,7 +624,7 @@
         
         if (authData.user) {
           const { error: profileError } = await supabase
-            .from('users')
+            .from('user')
             .insert([{
               user_id: authData.user.id,
               first_name: firstName,
@@ -1415,7 +632,8 @@
               email: email,
               mobile: mobile,
               role: role,
-              password: password
+              password: password,
+              status: 'Active'
             }]);
           
           if (profileError) throw profileError;
@@ -1454,6 +672,6 @@
     });
 
     fetchProperties();
-  </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99b397e9803fba08',t:'MTc2MjU4OTQyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  </script> */
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99bbdac3f121ba0b',t:'MTc2MjY3NjA0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
